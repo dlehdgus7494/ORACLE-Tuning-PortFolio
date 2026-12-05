@@ -35,4 +35,10 @@ docker run -d \
 ```
 <img width="892" height="612" alt="스크린샷 2026-11-13 오후 2 51 07" src="https://github.com/user-attachments/assets/72aba625-68a3-42e2-8b50-2be1b0c685ef" />
 
+---
+
+## 3. Data 삽입
+
+```
+# Oracle HR Sample Schema Setup
 
