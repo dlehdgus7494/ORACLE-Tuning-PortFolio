@@ -16,5 +16,5 @@
      포트폴리오 검증 목적에 완벽히 부합함을 확인 후 채택
 ```bash
 # Oracle Free 23c/21c 설치
-docker run -d --name oracle19c -p 1521:1521 -p 5500:5500 -e ORACLE_PWD=YourPassword123! gvenzl/oracle-free
+docker run -d --name oracle-free -p 1521:1521 -p 5500:5500 -e ORACLE_PWD=oracle gvenzl/oracle-free
 ```
