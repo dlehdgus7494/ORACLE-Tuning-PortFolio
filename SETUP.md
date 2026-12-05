@@ -37,8 +37,58 @@ docker run -d \
 
 ---
 
-## 3. Data 삽입
+## 3. Oracle HR Sample Schema Setup
 
-```
-# Oracle HR Sample Schema Setup
+```bash
+# Oracle 접속
+docker exec -it oracle-free sqlplus system/oracle@FREEPDB1
+
+# 현재 접속한 DB 확인
+show con_name;
+[ CON_NAME
+  ------------------------------
+  FREEPDB1                      ]
+
+# Oracle 공식 샘플 스키마 GitHub1.
+  1. Code → Download ZIP
+  2. 압축 해제
+  3. db-sample-schemas/human_resources 폴더 찾기
+
+# HR user 계정 상태 확인
+select username, account_status from dab_users where username = 'HR';
+
+
+# Docker로 폴더 복사
+docker cp "/Users/dong84/Downloads/db-sample-schemas-main/human_resources" oracle-free:/tmp/human_resources
+  * 맥에 있는 파일을 Docker Container 내부에서도 실행할 수 있도록 옮김
+
+# Docker Container 내부 terminal 접속
+docker exec -it oracle-free bash
+
+# 설치 파일 첫 80줄 내용 확인
+head -80 /tmp/human_resources/hr_install.sql
+
+# 설치 파일 80~200줄 확인
+sed -n '80,200p' /tmp/human_resources/hr_install.sql
+
+
+<< SYSDBA >>
+# 기존 접속중인 HR user kill
+1. SID, Serial# 확인
+select sid, SERIAL# from v$session where username = 'HR';
+       SID    SERIAL#
+---------- ----------
+	17	 5568
+
+2. user kill
+alter system kill session '17,5568' immediate;
+
+
+<< Docker Terminal >>
+# SYSTEM 계정으로 FREEPDB1 DB 접속, hr_install.sql 파일 실행
+sqlplus system/oracle@FREEPDB1 @/tmp/human_resources/hr_install.sql
+
+# 설치 확인
+1. sqlplus hr/hr@FREEPDB1
+2. select table_name from user_tables;
 
