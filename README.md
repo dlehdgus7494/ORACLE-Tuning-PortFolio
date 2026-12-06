@@ -20,9 +20,8 @@
 
 * **OS:** MacOS (Apple Silicon M Series)
 * **Virtualization / Container:** Docker Desktop
-* **DBMS:** Oracle Free 23c/21c
-            (Note: Oracle 19c Enterprise와 동일한 RDBMS Core 커널 및 AWR/ASH/CBO 옵티마이저 튜닝 메커니즘 제공)
-* **Client Tool:** Oracle SQL Developer, VS Code
+* **DBMS:** Oracle Database 19c Enterprise Edition
+* **Client Tool:** Oracle SQL Developer, Bash
 * **Language / Shell:** Oracle SQL, PL/SQL, Bash Shell
 
 ---
