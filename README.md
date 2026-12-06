@@ -50,7 +50,7 @@
 
 ---
 
-# Oracle Database 19c - CDB & PDB Architecture
+## Oracle Database 19c - CDB & PDB Architecture
 
 ## 1. Multitenant Architecture란?
 
