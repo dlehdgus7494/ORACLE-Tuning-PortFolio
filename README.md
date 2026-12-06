@@ -58,7 +58,7 @@ Oracle Database 12c부터 도입된 멀티테넌트 아키텍처로, 하나의 C
 
 기존 Non-CDB 방식과 달리 여러 데이터베이스를 하나의 CDB에서 관리할 수 있으며, 각 PDB는 논리적으로 독립적인 데이터베이스처럼 동작한다.
 
-## 2. CDB와 PDB의 구조
+### 2. CDB와 PDB의 구조
 
 현재 구축한 Oracle Database 19c 환경
 
@@ -82,7 +82,7 @@ Oracle Database 19c
         └── 업무 데이터 및 객체
 ```
 
-### 2-1. CDB (Container Database)
+#### 2-1. CDB (Container Database)
 
 CDB는 여러 PDB를 포함하고 통합 관리하는 최상위 컨테이너 데이터베이스이다.
 
@@ -92,7 +92,7 @@ CDB는 여러 PDB를 포함하고 통합 관리하는 최상위 컨테이너 데
 - PDB$SEED: 새로운 PDB 생성 시 사용하는 기본 템플릿
 - PDB: 실제 업무 데이터 및 데이터베이스 객체를 저장하는 독립적인 논리 공간
 
-### 2-2. PDB (Pluggable Database)
+#### 2-2. PDB (Pluggable Database)
 
 PDB는 CDB 내부에 생성되는 독립적인 논리 데이터베이스이다.
 
@@ -104,7 +104,7 @@ PDB는 CDB 내부에 생성되는 독립적인 논리 데이터베이스이다.
 - 별도의 서비스 이름을 통해 클라이언트 접속 가능
 - 하나의 CDB에 여러 PDB 구성 가능
 
-## 3. CDB와 PDB의 차이
+### 3. CDB와 PDB의 차이
 
 | 구분 | CDB | PDB |
 |---|---|---|
@@ -114,11 +114,11 @@ PDB는 CDB 내부에 생성되는 독립적인 논리 데이터베이스이다.
 | 주요 작업 | PDB 생성, 삭제, 관리 | 테이블, 사용자, 권한 관리 |
 | 접속 | CDB 서비스 | PDB 서비스 |
 
-## 4. Common User와 Local User
+### 4. Common User와 Local User
 
 CDB/PDB 환경에서는 사용자를 Common User와 Local User로 구분한다.
 
-### 4-1. Common User
+#### 4-1. Common User
 
 CDB$ROOT에서 생성되며 여러 컨테이너에서 동일한 사용자 정체성을 갖는 사용자이다.
 
@@ -132,7 +132,7 @@ CDB$ROOT에서 생성되며 여러 컨테이너에서 동일한 사용자 정체
 - 컨테이너별 권한에 따라 접근 및 관리 가능
 - 사용자 생성 시 일반적으로 C## 접두사 사용 (Oracle 기본 설정 기준, Oracle 제공 계정 제외)
 
-### 4-2. Local User
+#### 4-2. Local User
 
 특정 PDB에서만 생성하고 사용할 수 있는 사용자이다.
 
@@ -144,7 +144,7 @@ CDB$ROOT에서 생성되며 여러 컨테이너에서 동일한 사용자 정체
 - 다른 PDB나 CDB$ROOT에 직접 로그인할 수 없음
 - 해당 PDB 내부의 객체 및 데이터 관리
 
-## 5. 현재 컨테이너 확인
+### 5. 현재 컨테이너 확인
 
 현재 접속한 컨테이너를 확인한다.
 
@@ -165,7 +165,7 @@ SELECT SYS_CONTEXT('USERENV', 'CON_ID') AS CON_ID
 FROM DUAL;
 ```
 
-## 6. CDB 전체 컨테이너 조회
+### 6. CDB 전체 컨테이너 조회
 
 CDB$ROOT에서 실행한다.
 
@@ -185,9 +185,9 @@ ORDER BY CON_ID;
 | 2 | PDB$SEED |
 | 3 | ORCLPDB1 (현재 구축 환경 기준) |
 
-## 7. CDB와 PDB 이동
+### 7. CDB와 PDB 이동
 
-### 7-1. CDB$ROOT 접속
+#### 7-1. CDB$ROOT 접속
 
 SYSDBA로 CDB 서비스에 접속한다.
 
@@ -195,13 +195,13 @@ SYSDBA로 CDB 서비스에 접속한다.
 CONNECT SYS/[비밀번호]@//localhost:1521/ORCLCDB AS SYSDBA;
 ```
 
-### 7-2. PDB로 이동
+#### 7-2. PDB로 이동
 
 ```sql
 ALTER SESSION SET CONTAINER = ORCLPDB1;
 ```
 
-### 7-3. 현재 컨테이너 확인
+#### 7-3. 현재 컨테이너 확인
 
 ```sql
 SHOW CON_NAME;
@@ -213,15 +213,15 @@ SHOW CON_NAME;
 ORCLPDB1
 ```
 
-### 7-4. CDB$ROOT로 복귀
+#### 7-4. CDB$ROOT로 복귀
 
 ```sql
 ALTER SESSION SET CONTAINER = CDB$ROOT;
 ```
 
-## 8. PDB 상태 관리
+### 8. PDB 상태 관리
 
-### 8-1. PDB 상태 조회
+#### 8-1. PDB 상태 조회
 
 ```sql
 SELECT NAME,
@@ -229,7 +229,7 @@ SELECT NAME,
 FROM V$PDBS;
 ```
 
-### 8-2. PDB 열기
+#### 8-2. PDB 열기
 
 SYSDBA 권한으로 CDB$ROOT에서 실행한다.
 
@@ -237,13 +237,13 @@ SYSDBA 권한으로 CDB$ROOT에서 실행한다.
 ALTER PLUGGABLE DATABASE ORCLPDB1 OPEN;
 ```
 
-### 8-3. PDB 닫기
+#### 8-3. PDB 닫기
 
 ```sql
 ALTER PLUGGABLE DATABASE ORCLPDB1 CLOSE;
 ```
 
-### 8-4. PDB OPEN 상태 저장
+#### 8-4. PDB OPEN 상태 저장
 
 ```sql
 ALTER PLUGGABLE DATABASE ORCLPDB1 SAVE STATE;
@@ -251,9 +251,9 @@ ALTER PLUGGABLE DATABASE ORCLPDB1 SAVE STATE;
 
 SAVE STATE를 설정하면 데이터베이스 재시작 시 저장된 PDB의 OPEN 상태가 복원된다.
 
-## 9. 사용자 정보 확인
+### 9. 사용자 정보 확인
 
-### 9-1. 현재 PDB의 사용자 조회
+#### 9-1. 현재 PDB의 사용자 조회
 
 ```sql
 SELECT USERNAME,
@@ -263,7 +263,7 @@ FROM DBA_USERS
 ORDER BY USERNAME;
 ```
 
-### 9-2. CDB 전체 사용자 조회
+#### 9-2. CDB 전체 사용자 조회
 
 CDB$ROOT에서 실행한다.
 
@@ -276,7 +276,7 @@ WHERE USERNAME IN ('SYS', 'SYSTEM', 'HR')
 ORDER BY USERNAME, CON_ID;
 ```
 
-### 9-3. 컨테이너 이름과 사용자 정보 조회
+#### 9-3. 컨테이너 이름과 사용자 정보 조회
 
 ```sql
 SELECT U.CON_ID,
@@ -290,14 +290,14 @@ WHERE U.USERNAME IN ('SYS', 'SYSTEM', 'HR')
 ORDER BY U.USERNAME, U.CON_ID;
 ```
 
-### COMMON 컬럼 의미
+#### COMMON 컬럼 의미
 
 | COMMON | 의미 |
 |---|---|
 | YES | 공통 사용자 |
 | NO | 로컬 사용자 |
 
-### CON_ID 의미
+#### CON_ID 의미
 
 각 컨테이너를 구분하는 고유 식별자이다.
 
@@ -305,7 +305,7 @@ ORDER BY U.USERNAME, U.CON_ID;
 - 2: PDB$SEED
 - 3 이상: 사용자 생성 PDB 등
 
-## 10. 실습 환경 접속 구성
+### 10. 실습 환경 접속 구성
 
 현재 Docker Oracle 19c 접속 구성
 
@@ -318,7 +318,7 @@ ORDER BY U.USERNAME, U.CON_ID;
 
 ※ SYS와 SYSTEM은 Oracle에서 제공하는 공통 사용자이며, HR은 ORCLPDB1에 생성된 로컬 사용자이다.
 
-## 11. DBA 관점에서 CDB/PDB를 사용하는 이유
+### 11. DBA 관점에서 CDB/PDB를 사용하는 이유
 
 1. 여러 데이터베이스를 하나의 CDB에서 통합 관리할 수 있다.
 2. PDB별로 사용자, 스키마, 데이터 및 권한을 분리할 수 있다.
@@ -326,7 +326,7 @@ ORDER BY U.USERNAME, U.CON_ID;
 4. PDB별 독립적인 운영 환경을 구성할 수 있다.
 5. 여러 데이터베이스를 통합하여 관리 효율성을 높일 수 있다.
 
-## 12. 핵심 정리
+### 12. 핵심 정리
 
 - CDB는 여러 PDB를 포함하고 통합 관리하는 상위 컨테이너이다.
 - CDB$ROOT는 공통 메타데이터 및 관리 정보를 보관한다.
@@ -336,6 +336,6 @@ ORDER BY U.USERNAME, U.CON_ID;
 - HR은 특정 PDB에 속하는 로컬 사용자이다.
 - CDB 전체 관리와 일반적인 업무 SQL 실습은 접속 컨테이너를 구분하여 수행한다.
 
-### Reference
+#### Reference
 - Oracle Database 19c Documentation - Multitenant Architecture
   https://docs.oracle.com/en/database/oracle/oracle-database/19/multi/overview-of-the-multitenant-architecture.html
