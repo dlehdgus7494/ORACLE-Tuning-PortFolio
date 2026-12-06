@@ -9,9 +9,9 @@
 
 > **진행 기간:** 2026.10.15 ~ 2026.12 (예정)
 > **목표:**
-  * 500만 건 이상 대용량 더미 데이터 기반 쿼리 성능 최적화 (응답 시간 90% 이상 단축)
-  * AWR / ASH 리포트 분석을 통한 DB 병목 구간 원인 규명
-  * Shell Script를 활용한 DB 주요 상태 모니터링 자동화
+  * 설치 및 환경 설정
+  * Backup / Recovery
+  * Performance Tuning 
 > **[Notion 상세 PortFolio 바로가기** [https://app.notion.com/p/439f0b4603cc83a199b101f79a9889d6?v=b15f0b4603cc83ce954408ec6518116a&source=copy_link]
 
 ---
