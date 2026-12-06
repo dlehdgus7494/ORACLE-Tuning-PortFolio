@@ -48,6 +48,8 @@
     └── db_health_check.sh        # 파이프라인 상태 및 DB 상태 모니터링 셸 스크립트
 ```
 
+---
+
 # Oracle Database 19c - CDB & PDB Architecture
 
 ## 1. Multitenant Architecture란?
