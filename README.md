@@ -52,7 +52,7 @@
 
 ## Oracle Database 19c - CDB & PDB Architecture
 
-## 1. Multitenant Architecture란?
+### 1. Multitenant Architecture란?
 
 Oracle Database 12c부터 도입된 멀티테넌트 아키텍처로, 하나의 Container Database(CDB) 안에 여러 Pluggable Database(PDB)를 구성하여 통합 관리하는 구조이다.
 
